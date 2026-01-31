@@ -1,0 +1,93 @@
+﻿# npm audit report
+
+eslint  <9.26.0
+Severity: moderate
+eslint has a Stack Overflow when serializing objects with circular references - https://github.com/advisories/GHSA-p5wg-g6qr-c7cg
+fix available via `npm audit fix --force`
+Will install eslint@9.39.2, which is a breaking change
+node_modules/eslint
+  @typescript-eslint/parser  1.1.1-alpha.0 - 8.0.0-alpha.62
+  Depends on vulnerable versions of eslint
+  node_modules/@typescript-eslint/parser
+    eslint-config-next  10.2.1-canary.2 - 15.0.0-rc.1
+    Depends on vulnerable versions of @next/eslint-plugin-next
+    Depends on vulnerable versions of @typescript-eslint/parser
+    Depends on vulnerable versions of eslint
+    Depends on vulnerable versions of eslint-plugin-react-hooks
+    node_modules/eslint-config-next
+  eslint-plugin-react-hooks  <=5.0.0-next-fecc288b7-20221025
+  Depends on vulnerable versions of eslint
+  node_modules/eslint-plugin-react-hooks
+
+glob  10.2.0 - 10.4.5
+Severity: high
+glob CLI: Command injection via -c/--cmd executes matches with shell:true - https://github.com/advisories/GHSA-5j98-mcp5-4vw2
+fix available via `npm audit fix --force`
+Will install eslint-config-next@16.1.6, which is a breaking change
+node_modules/glob
+  @next/eslint-plugin-next  14.0.5-canary.0 - 15.0.0-rc.1
+  Depends on vulnerable versions of glob
+  node_modules/@next/eslint-plugin-next
+
+hono  <=4.11.6
+Severity: moderate
+Hono vulnerable to XSS through ErrorBoundary component  - https://github.com/advisories/GHSA-9r54-q6cx-xmh5
+Hono has an Arbitrary Key Read in Serve static Middleware (Cloudflare Workers Adapter) - https://github.com/advisories/GHSA-w332-q679-j88p
+Hono cache middleware ignores "Cache-Control: private" leading to Web Cache Deception - https://github.com/advisories/GHSA-6wqw-2p9w-4vw4
+Hono IPv4 address validation bypass in IP Restriction Middleware allows IP spoofing - https://github.com/advisories/GHSA-r354-f388-2fhh
+fix available via `npm audit fix --force`
+Will install prisma@6.19.2, which is a breaking change
+node_modules/hono
+  @prisma/dev  *
+  Depends on vulnerable versions of @mrleebo/prisma-ast
+  Depends on vulnerable versions of hono
+  node_modules/@prisma/dev
+    prisma  >=6.20.0-dev.1
+    Depends on vulnerable versions of @prisma/dev
+    node_modules/prisma
+
+lodash  4.0.0 - 4.17.21
+Severity: moderate
+Lodash has Prototype Pollution Vulnerability in `_.unset` and `_.omit` functions - https://github.com/advisories/GHSA-xxjr-mmjv-4gpg
+fix available via `npm audit fix --force`
+Will install prisma@6.19.2, which is a breaking change
+node_modules/lodash
+  @chevrotain/cst-dts-gen  10.0.0 - 10.5.0
+  Depends on vulnerable versions of @chevrotain/gast
+  Depends on vulnerable versions of lodash
+  node_modules/@chevrotain/cst-dts-gen
+  @chevrotain/gast  <=10.5.0
+  Depends on vulnerable versions of lodash
+  node_modules/@chevrotain/gast
+  chevrotain  10.0.0 - 10.5.0
+  Depends on vulnerable versions of @chevrotain/cst-dts-gen
+  Depends on vulnerable versions of @chevrotain/gast
+  Depends on vulnerable versions of lodash
+  node_modules/chevrotain
+    @mrleebo/prisma-ast  >=0.4.2
+    Depends on vulnerable versions of chevrotain
+    node_modules/@mrleebo/prisma-ast
+
+next  0.9.9 - 15.5.9
+Severity: critical
+Information exposure in Next.js dev server due to lack of origin verification - https://github.com/advisories/GHSA-3h52-269p-cp9r
+Next.js Affected by Cache Key Confusion for Image Optimization API Routes - https://github.com/advisories/GHSA-g5qg-72qw-gw5v
+Next.js Improper Middleware Redirect Handling Leads to SSRF - https://github.com/advisories/GHSA-4342-x723-ch2f
+Next.js Content Injection Vulnerability for Image Optimization - https://github.com/advisories/GHSA-xv57-4mr9-wg8v
+Next.js Race Condition to Cache Poisoning - https://github.com/advisories/GHSA-qpjv-v59x-3qc4
+Authorization Bypass in Next.js Middleware - https://github.com/advisories/GHSA-f82v-jwr5-mffw
+Next Vulnerable to Denial of Service with Server Components - https://github.com/advisories/GHSA-mwv6-3258-q52c
+Next has a Denial of Service with Server Components - Incomplete Fix Follow-Up - https://github.com/advisories/GHSA-5j59-xgg2-r9c4
+Next.js self-hosted applications vulnerable to DoS via Image Optimizer remotePatterns configuration - https://github.com/advisories/GHSA-9g9p-9gw9-jx7f
+Next.js HTTP request deserialization can lead to DoS when using insecure React Server Components - https://github.com/advisories/GHSA-h25m-26qc-wcjf
+fix available via `npm audit fix --force`
+Will install next@14.2.35, which is outside the stated dependency range
+node_modules/next
+
+15 vulnerabilities (11 moderate, 3 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force

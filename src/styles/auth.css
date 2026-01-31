@@ -1,0 +1,250 @@
+/* Auth specific variables */
+:root {
+    --auth-bg-gradient: radial-gradient(circle at 50% 50%, #ffffff 0%, #f0fdf4 100%);
+    --auth-accent: var(--accent-primary);
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(21, 128, 61, 0.2);
+    --input-bg: rgba(255, 255, 255, 0.8);
+    --input-border: #e5e7eb;
+}
+
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: var(--auth-bg-gradient);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background ambient glow */
+.auth-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 150vw;
+    height: 150vh;
+    background: radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.1), transparent 70%);
+    z-index: 0;
+}
+
+.auth-card {
+    position: relative;
+    z-index: 10;
+    width: 400px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06),
+        0 0 20px rgba(34, 197, 94, 0.1);
+}
+
+/* Social Sidebar */
+.social-sidebar {
+    position: absolute;
+    right: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 10px;
+    border-radius: 0 15px 15px 0;
+    border: 1px solid var(--glass-border);
+    border-left: none;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--auth-accent);
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.social-icon:hover {
+    background: var(--auth-accent);
+    color: white;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+    transform: scale(1.1);
+}
+
+/* Role Toggles (User / Admin) */
+.role-toggle {
+    display: flex;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 30px;
+    padding: 5px;
+    margin-bottom: 30px;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.role-btn {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 25px;
+    color: #6b7280;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.role-btn.active {
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.role-highlight {
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    width: calc(50% - 5px);
+    background: var(--accent-gradient);
+    border-radius: 25px;
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    box-shadow: 0 2px 10px rgba(34, 197, 94, 0.3);
+    z-index: 0;
+}
+
+.role-toggle[data-selected="admin"] .role-highlight {
+    transform: translateX(100%);
+}
+
+/* Mode Tabs (Sign In / Sign Up) */
+.mode-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.mode-tab {
+    background: none;
+    border: none;
+    color: #6b7280;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding-bottom: 8px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.mode-tab.active {
+    color: var(--auth-accent);
+}
+
+.mode-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--auth-accent);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+}
+
+/* Inputs */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-field {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    padding: 12px 15px;
+    color: #1a1a1a;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-field:focus {
+    border-color: var(--auth-accent);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    background: white;
+}
+
+.input-field::placeholder {
+    color: #9ca3af;
+}
+
+/* Links */
+.forgot-password {
+    display: block;
+    text-align: right;
+    color: #6b7280;
+    font-size: 0.85rem;
+    margin-top: -10px;
+    margin-bottom: 24px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.forgot-password:hover {
+    color: var(--auth-accent);
+}
+
+/* Submit Button */
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent-gradient);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(34, 197, 94, 0.2);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(34, 197, 94, 0.3);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Error Message */
+.error-msg {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #dc2626;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    text-align: center;
+    font-weight: 500;
+}

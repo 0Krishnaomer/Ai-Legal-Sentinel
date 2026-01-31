@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Legal Acts Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <h1>🇮🇳 Indian Legal Acts Assistant</h1>
+            <p>Your comprehensive guide to Indian laws and legal frameworks</p>
+        </header>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="avatar">🤖</div>
+                <div class="message-content">
+                    <p>Namaste! I'm your Indian Legal Acts Assistant. I can help you with information about:</p>
+                    <ul>
+                        <li>Indian Penal Code (IPC)</li>
+                        <li>Constitution of India</li>
+                        <li>Civil Procedure Code (CPC)</li>
+                        <li>Criminal Procedure Code (CrPC)</li>
+                        <li>Evidence Act</li>
+                        <li>Special Acts like IT Act, RTI Act, etc.</li>
+                    </ul>
+                    <p>What would you like to know about Indian law today?</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="askQuestion('Tell me about IPC')">IPC</button>
+                <button class="quick-btn" onclick="askQuestion('Explain Constitution basics')">Constitution</button>
+                <button class="quick-btn" onclick="askQuestion('What is CrPC')">CrPC</button>
+                <button class="quick-btn" onclick="askQuestion('Women rights laws')">Women's Rights</button>
+            </div>
+            <div class="input-group">
+                <input type="text" id="userInput" placeholder="Ask about any Indian legal act..." />
+                <button id="sendBtn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="knowledge-base.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

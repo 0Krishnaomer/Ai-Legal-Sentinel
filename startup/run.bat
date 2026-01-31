@@ -1,0 +1,9 @@
+@echo off
+echo Starting AI Legal Sentinel...
+cd ..
+echo Installing dependencies...
+call npm install
+echo Starting Development Server...
+start http://localhost:3000
+call npm run dev
+pause
