@@ -34,7 +34,7 @@ export function AuthCard({ initialMode = 'signin' }: AuthCardProps) {
         setSuccess(null);
 
         if (role === 'admin') {
-            setError("Admin login is not yet implemented.");
+            setError("Administrator access is currently restricted. Please contact our technical support team for further assistance.");
             return;
         }
 

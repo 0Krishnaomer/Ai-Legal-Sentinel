@@ -5,8 +5,6 @@ import Advisor from "@/components/Advisor";
 import DocumentCreator from "@/components/DocumentCreator";
 import Chatbot from "@/components/Chatbot";
 import Footer from "@/components/Footer";
-import Sidebar from "@/components/Sidebar";
-import Pricing from "@/components/Pricing";
 
 export default function Home() {
     return (
@@ -17,7 +15,6 @@ export default function Home() {
                 <Features />
                 <DocumentCreator />
                 <Advisor />
-                <Pricing />
                 <Footer />
                 <Chatbot />
             </main>

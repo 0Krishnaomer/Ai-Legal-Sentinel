@@ -135,14 +135,14 @@ export default function LoginModal({ isOpen, onClose, onSwitchToSignup }: LoginM
                                 </button>
                             </form>
 
-                            <div className="mt-6 text-center text-sm text-gray-600">
-                                Don&apos;t have an account?{" "}
-                                <button
-                                    onClick={onSwitchToSignup}
-                                    className="text-emerald-700 font-bold hover:underline"
-                                >
-                                    Sign up
-                                </button>
+                            <div className="mt-8 pt-6 border-t border-emerald-500/10">
+                                <div className="bg-emerald-600/5 rounded-xl p-4 border border-emerald-600/10">
+                                    <p className="text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-1">Status: Beta Access</p>
+                                    <p className="text-gray-600 text-xs leading-relaxed">
+                                        Secure authentication and personalized workspace features are currently in final development.
+                                        Stay tuned for our upcoming release.
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </motion.div>

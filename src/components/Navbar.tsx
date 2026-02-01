@@ -43,7 +43,6 @@ export default function Navbar() {
                 <div className="hidden md:flex gap-8 text-sm font-medium text-gray-600">
                     <a href="#features" className="hover:text-primary transition-colors">Features</a>
                     <a href="#about" className="hover:text-primary transition-colors">About</a>
-                    <a href="#pricing" className="hover:text-primary transition-colors">Pricing</a>
                     <a href="#contact" className="hover:text-primary transition-colors">Contact</a>
                 </div>
 

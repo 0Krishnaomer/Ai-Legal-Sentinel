@@ -2,8 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Book, Loader2 } from "lucide-react";
+import { Search, Book, Loader2, ExternalLink } from "lucide-react";
 import { LegalAct } from "@/data/legalActs";
+
+// Function to get documentation URL for acts
+const getDocumentationUrl = (act: LegalAct): string => {
+    return act.documentationUrl;
+};
 
 export default function Advisor() {
     const [searchTerm, setSearchTerm] = useState("");
@@ -56,16 +61,19 @@ export default function Advisor() {
                     </div>
                 </div>
 
-                <div className="max-w-4xl mx-auto h-[600px] overflow-y-auto pr-2 custom-scrollbar space-y-4 relative">
+                <div className="max-w-4xl mx-auto h-[600px] max-h-[75vh] min-h-[500px] overflow-y-auto pr-2 custom-scrollbar space-y-4 relative">
                     <AnimatePresence mode="wait">
                         {acts.map((act, index) => (
-                            <motion.div
+                            <motion.a
                                 key={`${act.id}-${index}`}
+                                href={act.documentationUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 transition={{ duration: 0.2 }}
-                                className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/30 transition-all group"
+                                className="block bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-md hover:border-primary/30 transition-all group cursor-pointer no-underline"
                             >
                                 <div className="flex flex-col items-center text-center gap-4">
                                     <div className="bg-primary/5 p-3 rounded-lg group-hover:bg-primary group-hover:text-white transition-colors mx-auto">
@@ -75,11 +83,12 @@ export default function Advisor() {
                                         <h3 className="text-lg font-bold text-foreground flex items-center justify-center gap-2">
                                             {act.title}
                                             <span className="text-xs font-normal px-2 py-0.5 bg-gray-100 rounded text-gray-500">{act.year}</span>
+                                            <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-primary" />
                                         </h3>
                                         <p className="text-gray-500 mt-1">{act.description}</p>
                                     </div>
                                 </div>
-                            </motion.div>
+                            </motion.a>
                         ))}
                     </AnimatePresence>
 

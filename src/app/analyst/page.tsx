@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Shield } from 'lucide-react';
 import type { AnalysisResult } from '@/lib/types';
-import Pricing from '@/components/Pricing';
+
 import AnalysisResults from '@/components/AnalysisResults';
 
 export default function AnalystPage() {
@@ -141,7 +141,7 @@ export default function AnalystPage() {
                             </div>
                         </div>
                     </section>
-                    <Pricing />
+
                 </>
             )}
         </div>

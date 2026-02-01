@@ -151,14 +151,13 @@ export default function SignupModal({ isOpen, onClose, onSwitchToLogin }: Signup
                                 </button>
                             </form>
 
-                            <div className="mt-6 text-center text-sm text-gray-600">
-                                Already have an account?{" "}
-                                <button
-                                    onClick={onSwitchToLogin}
-                                    className="text-emerald-700 font-bold hover:underline"
-                                >
-                                    Login
-                                </button>
+                            <div className="mt-8 pt-6 border-t border-emerald-500/10">
+                                <div className="bg-emerald-600/5 rounded-xl p-4 border border-emerald-600/10">
+                                    <p className="text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-1">Status: Final Staging</p>
+                                    <p className="text-gray-600 text-xs leading-relaxed">
+                                        Account creation is currently in its final staging phase. Join our waitlist to be among the first to experience the full AI Legal Sentinel suite.
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </motion.div>

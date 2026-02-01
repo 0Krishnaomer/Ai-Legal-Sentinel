@@ -1,6 +1,5 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
-import { z } from "zod";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
     providers: [
@@ -11,23 +10,30 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 password: { label: "Password", type: "password" }
             },
             authorize: async (credentials) => {
-                const parsedCredentials = z.object({
-                    email: z.string().email(),
-                    password: z.string().min(6)
-                }).safeParse(credentials);
+                try {
+                    console.log("Authorize called with:", credentials);
+                    // Simple validation without Zod
+                    if (!credentials?.email || !credentials?.password) {
+                        return null;
+                    }
 
-                if (parsedCredentials.success) {
-                    const { email, password } = parsedCredentials.data;
+                    const email = credentials.email as string;
+                    const password = credentials.password as string;
 
-                    // Mock authentication - accepts any valid email/password combo
-                    // In production, this would query the database
+                    if (password.length < 6) return null;
+
+                    console.log("Credentials parsed successfully:", email);
+
+                    // Mock authentication
                     return {
                         id: "1",
                         name: "Demo User",
                         email: email,
                     };
+                } catch (error) {
+                    console.error("Auth error:", error);
+                    return null;
                 }
-                return null;
             }
         })
     ],
